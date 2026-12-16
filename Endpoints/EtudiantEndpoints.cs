@@ -1,0 +1,60 @@
+using HelloApi.Data;
+using HelloApi.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace HelloApi.Endpoints;
+
+public static class EtudiantEndpoints
+{
+    public static void MapEtudiants(this WebApplication app)
+    {
+        app.MapGet("/etudiants", async (AppDbContext db) =>
+            await db.Etudiants.OrderBy(e => e.Nom).ToListAsync());
+
+        app.MapGet("/etudiants/{id}", async (int id, AppDbContext db) =>
+            await db.Etudiants.FindAsync(id) is Etudiant etudiant
+                ? Results.Ok(etudiant)
+                : Results.NotFound());
+
+        app.MapPost("/etudiants", async (Etudiant etudiant, AppDbContext db) =>
+        {
+            if (Validation.Erreur(etudiant) is string erreur)
+                return Results.BadRequest(erreur);
+            if (await db.Etudiants.AnyAsync(e => e.Matricule == etudiant.Matricule))
+                return Results.Conflict("Ce matricule existe déjà.");
+
+            etudiant.Id = 0; // l'identifiant est choisi par la base
+            db.Etudiants.Add(etudiant);
+            await db.SaveChangesAsync();
+            return Results.Created($"/etudiants/{etudiant.Id}", etudiant);
+        });
+
+        app.MapPut("/etudiants/{id}", async (int id, Etudiant donnees, AppDbContext db) =>
+        {
+            var etudiant = await db.Etudiants.FindAsync(id);
+            if (etudiant is null)
+                return Results.NotFound();
+            if (Validation.Erreur(donnees) is string erreur)
+                return Results.BadRequest(erreur);
+            if (await db.Etudiants.AnyAsync(e => e.Matricule == donnees.Matricule && e.Id != id))
+                return Results.Conflict("Ce matricule existe déjà.");
+
+            etudiant.Matricule = donnees.Matricule;
+            etudiant.Nom = donnees.Nom;
+            etudiant.Prenom = donnees.Prenom;
+            await db.SaveChangesAsync();
+            return Results.Ok(etudiant);
+        });
+
+        app.MapDelete("/etudiants/{id}", async (int id, AppDbContext db) =>
+        {
+            var etudiant = await db.Etudiants.FindAsync(id);
+            if (etudiant is null)
+                return Results.NotFound();
+
+            db.Etudiants.Remove(etudiant);
+            await db.SaveChangesAsync();
+            return Results.NoContent();
+        });
+    }
+}

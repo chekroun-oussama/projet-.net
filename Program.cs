@@ -1,4 +1,5 @@
 using HelloApi.Data;
+using HelloApi.Endpoints;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,5 +16,6 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.MapGet("/", () => "Hello World");
+app.MapEtudiants();
 
 app.Run();
