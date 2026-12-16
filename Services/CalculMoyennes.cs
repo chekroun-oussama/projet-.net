@@ -14,7 +14,7 @@ public static class CalculMoyennes
         if (valeurs.Length == 0)
             return null;
 
-        return valeurs.Average();
+        return Math.Round(valeurs.Average(), 2);
     }
 
     // Moyenne de chaque matière à partir des notes d'un étudiant
