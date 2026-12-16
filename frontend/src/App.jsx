@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Etudiants from './pages/Etudiants'
 import Matieres from './pages/Matieres'
+import Notes from './pages/Notes'
 
 const onglets = ['Étudiants', 'Matières', 'Notes', 'Classement']
 
@@ -21,6 +22,7 @@ export default function App() {
         <h2>{onglet}</h2>
         {onglet === 'Étudiants' && <Etudiants />}
         {onglet === 'Matières' && <Matieres />}
+        {onglet === 'Notes' && <Notes />}
       </section>
     </main>
   )
