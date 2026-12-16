@@ -11,10 +11,12 @@
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.*" />
   </ItemGroup>
 
-  <!-- Le dossier tests a son propre projet -->
+  <!-- Les dossiers tests et frontend ne font pas partie de l'API -->
   <ItemGroup>
     <Compile Remove="tests/**" />
     <Content Remove="tests/**" />
+    <Compile Remove="frontend/**" />
+    <Content Remove="frontend/**" />
   </ItemGroup>
 
 </Project>

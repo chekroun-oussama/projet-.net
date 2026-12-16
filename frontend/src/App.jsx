@@ -1,0 +1,23 @@
+import { useState } from 'react'
+
+const onglets = ['Étudiants', 'Matières', 'Notes', 'Classement']
+
+export default function App() {
+  const [onglet, setOnglet] = useState('Étudiants')
+
+  return (
+    <main>
+      <h1>Gestion de notes d'étudiants</h1>
+      <nav>
+        {onglets.map((nom) => (
+          <button key={nom} className={nom === onglet ? 'actif' : ''} onClick={() => setOnglet(nom)}>
+            {nom}
+          </button>
+        ))}
+      </nav>
+      <section>
+        <h2>{onglet}</h2>
+      </section>
+    </main>
+  )
+}
