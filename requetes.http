@@ -1,0 +1,30 @@
+@api = http://localhost:5106
+
+GET {{api}}/etudiants
+
+###
+POST {{api}}/etudiants
+Content-Type: application/json
+
+{ "matricule": "E004", "nom": "Idrissi", "prenom": "Omar" }
+
+###
+GET {{api}}/matieres
+
+###
+POST {{api}}/notes
+Content-Type: application/json
+
+{ "etudiantId": 1, "matiereId": 1, "valeur": 16 }
+
+###
+GET {{api}}/etudiants/1/notes
+
+###
+GET {{api}}/etudiants/1/moyenne
+
+###
+GET {{api}}/classement
+
+###
+GET {{api}}/promotion/moyenne

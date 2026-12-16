@@ -2,7 +2,7 @@
 
 API web ASP.NET Core (.NET 10) pour gérer des étudiants, des matières et des notes, calculer les moyennes et établir un classement. Les données sont stockées dans PostgreSQL, exécuté avec Docker.
 
-> **État actuel :** seule l'API « Hello World » existe. Ce document décrit le plan à suivre.
+> **État actuel :** le backend est terminé. L'interface (frontend) viendra ensuite.
 
 ## 1. Objectifs
 
@@ -51,9 +51,11 @@ La logique de calcul sera placée dans un service séparé de la base de donnée
 ```
 ├── Program.cs              # Configuration et démarrage
 ├── Models/                 # Etudiant, Matiere, Note
-├── Data/                   # AppDbContext et migrations
+├── Data/                   # AppDbContext et données de démonstration
 ├── Services/               # Calcul des moyennes et classement
 ├── Endpoints/              # Routes de l'API
+├── tests/                  # Tests des calculs
+├── requetes.http           # Exemples de requêtes
 ├── docker-compose.yml      # PostgreSQL
 └── .env.example            # Variables à copier dans .env
 ```
@@ -72,6 +74,7 @@ La logique de calcul sera placée dans un service séparé de la base de donnée
 | GET | `/etudiants/{id}/moyenne` | Moyenne par matière et générale |
 | GET | `/matieres/{id}/moyenne` | Moyenne d'une matière |
 | GET | `/classement` | Classement de la promotion |
+| GET | `/promotion/moyenne` | Moyenne de la promotion |
 
 ## 8. Base de données avec Docker
 
@@ -82,11 +85,34 @@ La logique de calcul sera placée dans un service séparé de la base de donnée
 
 ## 9. Étapes
 
-- [ ] **1. Base de données :** écrire `docker-compose.yml` et `.env.example`, ajouter `.env` à `.gitignore`, démarrer PostgreSQL.
-- [ ] **2. Connexion :** installer les paquets EF Core et Npgsql, créer `AppDbContext`, configurer la chaîne de connexion.
-- [ ] **3. Modèles :** créer les trois classes et la première migration.
-- [ ] **4. CRUD :** routes des étudiants, des matières et des notes, avec validation des données.
-- [ ] **5. Calculs :** service des moyennes et du classement (tableaux, `List<T>`, LINQ).
-- [ ] **6. Données de démonstration :** quelques étudiants, matières et notes.
-- [ ] **7. Tests :** tests unitaires des calculs (ex aequo, étudiant sans note), puis essai de chaque route.
-- [ ] **8. Documentation :** instructions d'installation et de lancement dans ce fichier.
+- [x] **1. Base de données :** écrire `docker-compose.yml` et `.env.example`, ajouter `.env` à `.gitignore`, démarrer PostgreSQL.
+- [x] **2. Connexion :** installer les paquets EF Core et Npgsql, créer `AppDbContext`, configurer la chaîne de connexion.
+- [x] **3. Modèles :** créer les trois classes et les tables.
+- [x] **4. CRUD :** routes des étudiants, des matières et des notes, avec validation des données.
+- [x] **5. Calculs :** service des moyennes et du classement (tableaux, `List<T>`, LINQ).
+- [x] **6. Données de démonstration :** quelques étudiants, matières et notes.
+- [x] **7. Tests :** tests unitaires des calculs (ex aequo, étudiant sans note), puis essai de chaque route.
+- [x] **8. Documentation :** instructions d'installation et de lancement dans ce fichier.
+
+## 10. Installation et lancement
+
+Il faut le SDK .NET 10 et Docker Desktop.
+
+```bash
+# 1. Configurer et démarrer PostgreSQL
+cp .env.example .env        # puis choisir un mot de passe dans .env
+docker compose up -d
+
+# 2. Donner la chaîne de connexion à l'API (même mot de passe que dans .env)
+dotnet user-secrets set ConnectionStrings:Default "Host=localhost;Port=5432;Database=notesdb;Username=notes;Password=VOTRE_MOT_DE_PASSE" --project HelloApi.csproj
+
+# 3. Lancer l'API sur http://localhost:5106
+dotnet run --project HelloApi.csproj
+
+# Lancer les tests
+dotnet test tests/HelloApi.Tests
+```
+
+Au premier démarrage, les tables sont créées et, en mode développement, des données de démonstration sont ajoutées.
+
+Le projet n'utilise pas de migrations. Après une modification des modèles, il faut recréer la base avec `docker compose down -v` puis `docker compose up -d` (**cela efface toutes les données**).
