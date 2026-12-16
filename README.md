@@ -40,7 +40,7 @@ Un étudiant a plusieurs notes, et chaque note concerne une seule matière.
 
 | Notion | Où elle sert |
 |---|---|
-| Tableaux (`double[]`) | Les notes d'un étudiant passées à la fonction de calcul (moyenne, min, max) |
+| Tableaux (`double[]`) | Les notes passées aux fonctions de calcul de moyenne |
 | `List<T>` | Les listes d'étudiants, de notes et le classement en mémoire |
 | LINQ | `Where`, `GroupBy`, `Select`, `Average`, `Sum`, `OrderByDescending` |
 
