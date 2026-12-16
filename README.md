@@ -2,7 +2,7 @@
 
 API web ASP.NET Core (.NET 10) pour gérer des étudiants, des matières et des notes, calculer les moyennes et établir un classement. Les données sont stockées dans PostgreSQL, exécuté avec Docker.
 
-> **État actuel :** le backend est terminé. L'interface (frontend) viendra ensuite.
+> **État actuel :** le backend et l'interface web sont terminés.
 
 ## 1. Objectifs
 
@@ -55,6 +55,7 @@ La logique de calcul sera placée dans un service séparé de la base de donnée
 ├── Services/               # Calcul des moyennes et classement
 ├── Endpoints/              # Routes de l'API
 ├── tests/                  # Tests des calculs
+├── frontend/               # Interface React (Vite)
 ├── requetes.http           # Exemples de requêtes
 ├── docker-compose.yml      # PostgreSQL
 └── .env.example            # Variables à copier dans .env
@@ -116,3 +117,15 @@ dotnet test tests/HelloApi.Tests
 Au premier démarrage, les tables sont créées et, en mode développement, des données de démonstration sont ajoutées.
 
 Le projet n'utilise pas de migrations. Après une modification des modèles, il faut recréer la base avec `docker compose down -v` puis `docker compose up -d` (**cela efface toutes les données**).
+
+## 11. Interface web
+
+Il faut Node.js. L'API doit être lancée (étape 3 ci-dessus), puis, dans un deuxième terminal :
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Ouvrir ensuite http://localhost:5173. L'interface a quatre onglets : Étudiants, Matières, Notes et Classement.
