@@ -18,5 +18,6 @@ using (var scope = app.Services.CreateScope())
 app.MapGet("/", () => "Hello World");
 app.MapEtudiants();
 app.MapMatieres();
+app.MapNotes();
 
 app.Run();
