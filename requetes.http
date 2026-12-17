@@ -1,30 +1,51 @@
 @api = http://localhost:5106
 
+# 1. Se connecter, puis copier l'accessToken de la réponse dans @jeton
+POST {{api}}/login
+Content-Type: application/json
+
+{ "nomUtilisateur": "admin", "motDePasse": "admin123" }
+
+###
+@jeton = collez-le-jeton-ici
+
+GET {{api}}/moi
+Authorization: Bearer {{jeton}}
+
+###
 GET {{api}}/etudiants
+Authorization: Bearer {{jeton}}
 
 ###
 POST {{api}}/etudiants
+Authorization: Bearer {{jeton}}
 Content-Type: application/json
 
 { "matricule": "E004", "nom": "Idrissi", "prenom": "Omar" }
 
 ###
 GET {{api}}/matieres
+Authorization: Bearer {{jeton}}
 
 ###
 POST {{api}}/notes
+Authorization: Bearer {{jeton}}
 Content-Type: application/json
 
 { "etudiantId": 1, "matiereId": 1, "valeur": 16 }
 
 ###
 GET {{api}}/etudiants/1/notes
+Authorization: Bearer {{jeton}}
 
 ###
 GET {{api}}/etudiants/1/moyenne
+Authorization: Bearer {{jeton}}
 
 ###
 GET {{api}}/classement
+Authorization: Bearer {{jeton}}
 
 ###
 GET {{api}}/promotion/moyenne
+Authorization: Bearer {{jeton}}
