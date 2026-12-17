@@ -10,3 +10,6 @@ table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e5e7eb; }
 td button { margin-right: 6px; }
 .erreur { color: #b91c1c; }
+.deconnexion { margin-left: auto; }
+.connexion { max-width: 320px; margin: 40px auto; }
+.connexion form { flex-direction: column; }

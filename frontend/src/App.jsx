@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { jeton } from './api'
+import Connexion from './pages/Connexion'
 import Etudiants from './pages/Etudiants'
 import Matieres from './pages/Matieres'
 import Notes from './pages/Notes'
@@ -8,6 +10,21 @@ const onglets = ['Étudiants', 'Matières', 'Notes', 'Classement']
 
 export default function App() {
   const [onglet, setOnglet] = useState('Étudiants')
+  const [connecte, setConnecte] = useState(Boolean(jeton.lire()))
+
+  function deconnecter() {
+    jeton.supprimer()
+    setConnecte(false)
+  }
+
+  if (!connecte) {
+    return (
+      <main>
+        <h1>Gestion de notes d'étudiants</h1>
+        <Connexion onConnexion={() => setConnecte(true)} />
+      </main>
+    )
+  }
 
   return (
     <main>
@@ -18,6 +35,7 @@ export default function App() {
             {nom}
           </button>
         ))}
+        <button className="deconnexion" onClick={deconnecter}>Se déconnecter</button>
       </nav>
       <section>
         <h2>{onglet}</h2>
