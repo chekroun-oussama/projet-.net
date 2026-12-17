@@ -11,5 +11,6 @@ th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e5e7eb; }
 td button { margin-right: 6px; }
 .erreur { color: #b91c1c; }
 .deconnexion { margin-left: auto; }
-.connexion { max-width: 320px; margin: 40px auto; }
+.page-connexion { min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.connexion { width: 100%; max-width: 320px; box-sizing: border-box; }
 .connexion form { flex-direction: column; }

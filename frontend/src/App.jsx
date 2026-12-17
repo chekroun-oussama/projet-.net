@@ -19,7 +19,7 @@ export default function App() {
 
   if (!connecte) {
     return (
-      <main>
+      <main className="page-connexion">
         <h1>Gestion de notes d'étudiants</h1>
         <Connexion onConnexion={() => setConnecte(true)} />
       </main>
