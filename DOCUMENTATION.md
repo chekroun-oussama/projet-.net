@@ -377,7 +377,7 @@ app.MapGet("/matieres/{id}/meilleure-note", async (int id, AppDbContext db) =>
 
 À connaître si on vous demande « que pourrait-on améliorer ? » :
 
-- Pas d'authentification : tout le monde peut modifier les données.
+- Connexion simple : un seul utilisateur, défini dans la configuration (`Utilisateur:NomUtilisateur` et `Utilisateur:MotDePasse`), sans table d'utilisateurs ni rôles. Le mot de passe est comparé tel quel, sans hachage.
 - Pas de migrations.
 - `/classement` charge toutes les notes en mémoire : suffisant pour une classe, pas pour des milliers d'étudiants.
 - Les messages de validation des attributs sont en anglais.

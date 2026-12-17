@@ -65,6 +65,8 @@ La logique de calcul sera placée dans un service séparé de la base de donnée
 
 | Méthode | Route | Rôle |
 |---|---|---|
+| POST | `/login` | Se connecter, renvoie un jeton (seule route ouverte avec `/`) |
+| GET | `/moi` | Nom de l'utilisateur connecté |
 | GET, POST | `/etudiants` | Lister, ajouter |
 | GET, PUT, DELETE | `/etudiants/{id}` | Consulter, modifier, supprimer |
 | GET, POST | `/matieres` | Lister, ajouter |
@@ -76,6 +78,8 @@ La logique de calcul sera placée dans un service séparé de la base de donnée
 | GET | `/matieres/{id}/moyenne` | Moyenne d'une matière |
 | GET | `/classement` | Classement de la promotion |
 | GET | `/promotion/moyenne` | Moyenne de la promotion |
+
+Toutes les routes sauf `/` et `/login` demandent l'en-tête `Authorization: Bearer <jeton>`, sinon l'API répond `401`.
 
 ## 8. Base de données avec Docker
 
@@ -94,6 +98,7 @@ La logique de calcul sera placée dans un service séparé de la base de donnée
 - [x] **6. Données de démonstration :** quelques étudiants, matières et notes.
 - [x] **7. Tests :** tests unitaires des calculs (ex aequo, étudiant sans note), puis essai de chaque route.
 - [x] **8. Documentation :** instructions d'installation et de lancement dans ce fichier.
+- [x] **9. Connexion utilisateur :** route `/login` qui renvoie un jeton, routes protégées, page de connexion dans l'interface.
 
 ## 10. Installation et lancement
 
@@ -106,6 +111,9 @@ docker compose up -d
 
 # 2. Donner la chaîne de connexion à l'API (même mot de passe que dans .env)
 dotnet user-secrets set ConnectionStrings:Default "Host=localhost;Port=5432;Database=notesdb;Username=notes;Password=VOTRE_MOT_DE_PASSE" --project HelloApi.csproj
+
+# 2 bis. Choisir le mot de passe de connexion de l'utilisateur "admin"
+dotnet user-secrets set Utilisateur:MotDePasse "VOTRE_MOT_DE_PASSE_ADMIN" --project HelloApi.csproj
 
 # 3. Lancer l'API sur http://localhost:5106
 dotnet run --project HelloApi.csproj
@@ -128,4 +136,4 @@ npm install
 npm run dev
 ```
 
-Ouvrir ensuite http://localhost:5173. L'interface a quatre onglets : Étudiants, Matières, Notes et Classement.
+Ouvrir ensuite http://localhost:5173 et se connecter avec `admin` et le mot de passe choisi à l'étape 2 bis. Le jeton est gardé dans le navigateur (`localStorage`) pendant une heure ; le bouton « Se déconnecter » le supprime. L'interface a quatre onglets : Étudiants, Matières, Notes et Classement.
