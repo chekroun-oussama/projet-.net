@@ -14,6 +14,8 @@ select:invalid { color: #94a3b8; }
 option { color: #1f2937; }
 .champ { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: #475569; }
 form:has(.champ) { align-items: flex-end; }
+.pagination { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; color: #475569; font-size: 0.9rem; }
+button:disabled { opacity: 0.45; cursor: default; }
 button.principal { background: #2563eb; border-color: #2563eb; color: white; padding: 6px 18px; }
 button { background: white; cursor: pointer; }
 button.actif { background: #2563eb; border-color: #2563eb; color: white; }

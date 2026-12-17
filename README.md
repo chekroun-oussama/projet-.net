@@ -81,6 +81,14 @@ La logique de calcul sera placée dans un service séparé de la base de donnée
 
 Toutes les routes sauf `/` et `/login` demandent l'en-tête `Authorization: Bearer <jeton>`, sinon l'API répond `401`.
 
+**Pagination :** `/etudiants`, `/matieres`, `/etudiants/{id}/notes` et `/classement` acceptent `?page=1&taille=10` (taille entre 1 et 100, 10 par défaut). La réponse devient alors :
+
+```json
+{ "elements": [ ... ], "total": 25, "page": 1, "taille": 10, "nombrePages": 3 }
+```
+
+Sans `page`, la route renvoie toute la liste (utilisé par les listes déroulantes). Dans le classement, les rangs sont calculés sur toute la promotion avant le découpage en pages.
+
 ## 8. Base de données avec Docker
 
 - Image officielle `postgres`, avec une version fixée.
@@ -99,6 +107,7 @@ Toutes les routes sauf `/` et `/login` demandent l'en-tête `Authorization: Bear
 - [x] **7. Tests :** tests unitaires des calculs (ex aequo, étudiant sans note), puis essai de chaque route.
 - [x] **8. Documentation :** instructions d'installation et de lancement dans ce fichier.
 - [x] **9. Connexion utilisateur :** route `/login` qui renvoie un jeton, routes protégées, page de connexion dans l'interface.
+- [x] **10. Pagination :** paramètres `page` et `taille` sur les listes, boutons Précédent / Suivant dans l'interface.
 
 ## 10. Installation et lancement
 

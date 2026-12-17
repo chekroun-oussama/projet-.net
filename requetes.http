@@ -17,6 +17,11 @@ GET {{api}}/etudiants
 Authorization: Bearer {{jeton}}
 
 ###
+# Pagination : 10 étudiants par page
+GET {{api}}/etudiants?page=1&taille=10
+Authorization: Bearer {{jeton}}
+
+###
 POST {{api}}/etudiants
 Authorization: Bearer {{jeton}}
 Content-Type: application/json

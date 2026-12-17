@@ -1,26 +1,32 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api'
+import Pagination, { TAILLE_PAGE } from '../Pagination'
 
 const vide = { nom: '', coefficient: 1 }
 
 export default function Matieres() {
-  const [matieres, setMatieres] = useState([])
+  const [resultat, setResultat] = useState(null)
+  const [page, setPage] = useState(1)
   const [formulaire, setFormulaire] = useState(vide)
   const [erreur, setErreur] = useState('')
 
-  // Charge les matières avec la moyenne de chacune
-  async function charger() {
-    const liste = await api('/matieres')
-    for (const matiere of liste) {
-      const resultat = await api(`/matieres/${matiere.id}/moyenne`)
-      matiere.moyenne = resultat.moyenne
+  // Charge une page de matières avec la moyenne de chacune
+  async function charger(numero = page) {
+    const reponse = await api(`/matieres?page=${numero}&taille=${TAILLE_PAGE}`)
+    // Page devenue vide après une suppression : revenir à la précédente
+    if (reponse.elements.length === 0 && numero > 1) return setPage(numero - 1)
+    for (const matiere of reponse.elements) {
+      const moyenne = await api(`/matieres/${matiere.id}/moyenne`)
+      matiere.moyenne = moyenne.moyenne
     }
-    setMatieres(liste)
+    setResultat(reponse)
   }
 
   useEffect(() => {
-    charger().catch((e) => setErreur(e.message))
-  }, [])
+    charger(page).catch((e) => setErreur(e.message))
+  }, [page])
+
+  const matieres = resultat?.elements ?? []
 
   async function executer(action) {
     setErreur('')
@@ -81,6 +87,7 @@ export default function Matieres() {
           ))}
         </tbody>
       </table>
+      <Pagination resultat={resultat} onChange={setPage} />
     </>
   )
 }

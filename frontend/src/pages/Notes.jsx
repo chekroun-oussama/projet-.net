@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api'
+import Pagination, { TAILLE_PAGE } from '../Pagination'
 
 export default function Notes() {
   const [etudiants, setEtudiants] = useState([])
@@ -7,20 +8,30 @@ export default function Notes() {
   const [etudiantId, setEtudiantId] = useState('')
   const [matiereId, setMatiereId] = useState('')
   const [valeur, setValeur] = useState('')
-  const [notes, setNotes] = useState([])
+  const [resultat, setResultat] = useState(null)
   const [erreur, setErreur] = useState('')
 
+  // Listes déroulantes : tous les étudiants et toutes les matières (sans pagination)
   useEffect(() => {
     api('/etudiants').then(setEtudiants).catch((e) => setErreur(e.message))
     api('/matieres').then(setMatieres).catch((e) => setErreur(e.message))
   }, [])
 
+  // Charge une page des notes de l'étudiant choisi
+  async function chargerNotes(id, numero) {
+    if (!id) return setResultat(null)
+    const reponse = await api(`/etudiants/${id}/notes?page=${numero}&taille=${TAILLE_PAGE}`)
+    // Page devenue vide après une suppression : revenir à la précédente
+    if (reponse.elements.length === 0 && numero > 1) return chargerNotes(id, numero - 1)
+    setResultat(reponse)
+  }
+
   // Exécute une action puis recharge les notes de l'étudiant
-  async function executer(action, id = etudiantId) {
+  async function executer(action, id = etudiantId, numero = resultat?.page ?? 1) {
     setErreur('')
     try {
       await action()
-      setNotes(id ? await api(`/etudiants/${id}/notes`) : [])
+      await chargerNotes(id, numero)
     } catch (e) {
       setErreur(e.message)
     }
@@ -28,7 +39,7 @@ export default function Notes() {
 
   function choisirEtudiant(id) {
     setEtudiantId(id)
-    executer(async () => {}, id)
+    executer(async () => {}, id, 1)
   }
 
   function ajouter(event) {
@@ -92,7 +103,7 @@ export default function Notes() {
             <tr><th>Matière</th><th>Note</th><th>Date</th><th>Actions</th></tr>
           </thead>
           <tbody>
-            {notes.map((n) => (
+            {(resultat?.elements ?? []).map((n) => (
               <tr key={n.id}>
                 <td>{nomMatiere(n.matiereId)}</td>
                 <td>{n.valeur}</td>
@@ -105,6 +116,9 @@ export default function Notes() {
             ))}
           </tbody>
         </table>
+      )}
+      {etudiantId && (
+        <Pagination resultat={resultat} onChange={(numero) => executer(async () => {}, etudiantId, numero)} />
       )}
     </>
   )

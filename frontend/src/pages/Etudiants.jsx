@@ -1,18 +1,28 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api'
+import Pagination, { TAILLE_PAGE } from '../Pagination'
 
 const vide = { matricule: '', nom: '', prenom: '' }
 
 export default function Etudiants() {
-  const [etudiants, setEtudiants] = useState([])
+  const [resultat, setResultat] = useState(null)
+  const [page, setPage] = useState(1)
   const [formulaire, setFormulaire] = useState(vide)
   const [erreur, setErreur] = useState('')
 
-  const charger = () => api('/etudiants').then(setEtudiants).catch((e) => setErreur(e.message))
+  // Charge une page d'étudiants
+  async function charger(numero = page) {
+    const reponse = await api(`/etudiants?page=${numero}&taille=${TAILLE_PAGE}`)
+    // Page devenue vide après une suppression : revenir à la précédente
+    if (reponse.elements.length === 0 && numero > 1) return setPage(numero - 1)
+    setResultat(reponse)
+  }
 
   useEffect(() => {
-    charger()
-  }, [])
+    charger(page).catch((e) => setErreur(e.message))
+  }, [page])
+
+  const etudiants = resultat?.elements ?? []
 
   // Exécute une action puis recharge la liste
   async function executer(action) {
@@ -71,6 +81,7 @@ export default function Etudiants() {
           ))}
         </tbody>
       </table>
+      <Pagination resultat={resultat} onChange={setPage} />
     </>
   )
 }

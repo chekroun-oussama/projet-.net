@@ -1,16 +1,22 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api'
+import Pagination, { TAILLE_PAGE } from '../Pagination'
 
 export default function Classement() {
-  const [classement, setClassement] = useState([])
+  const [resultat, setResultat] = useState(null)
+  const [page, setPage] = useState(1)
   const [promotion, setPromotion] = useState(null)
   const [detail, setDetail] = useState(null)
   const [erreur, setErreur] = useState('')
 
   useEffect(() => {
-    api('/classement').then(setClassement).catch((e) => setErreur(e.message))
     api('/promotion/moyenne').then((r) => setPromotion(r.moyenne)).catch((e) => setErreur(e.message))
   }, [])
+
+  // Les rangs sont calculés sur toute la promotion, puis l'API renvoie une page
+  useEffect(() => {
+    api(`/classement?page=${page}&taille=${TAILLE_PAGE}`).then(setResultat).catch((e) => setErreur(e.message))
+  }, [page])
 
   async function voirDetail(ligne) {
     try {
@@ -30,7 +36,7 @@ export default function Classement() {
           <tr><th>Rang</th><th>Nom</th><th>Prénom</th><th>Moyenne</th><th></th></tr>
         </thead>
         <tbody>
-          {classement.map((l) => (
+          {(resultat?.elements ?? []).map((l) => (
             <tr key={l.etudiantId}>
               <td>{l.rang}</td>
               <td>{l.nom}</td>
@@ -41,6 +47,7 @@ export default function Classement() {
           ))}
         </tbody>
       </table>
+      <Pagination resultat={resultat} onChange={setPage} />
       {detail && (
         <>
           <h3>{detail.prenom} {detail.nom}</h3>
