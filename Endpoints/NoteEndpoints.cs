@@ -8,12 +8,19 @@ public static class NoteEndpoints
 {
     public static void MapNotes(this WebApplication app)
     {
-        app.MapGet("/etudiants/{id}/notes", async (int id, AppDbContext db) =>
+        app.MapGet("/etudiants/{id}/notes", async (int id, int? page, AppDbContext db, int taille = 10) =>
         {
             if (await db.Etudiants.FindAsync(id) is null)
                 return Results.NotFound();
 
-            return Results.Ok(await db.Notes.Where(n => n.EtudiantId == id).ToListAsync());
+            var requete = db.Notes.Where(n => n.EtudiantId == id).OrderBy(n => n.Id);
+
+            if (page is null)
+                return Results.Ok(await requete.ToListAsync());
+            if (Pagination.Erreur(page.Value, taille) is string erreur)
+                return Results.BadRequest(erreur);
+
+            return Results.Ok(await Pagination.PaginerAsync(requete, page.Value, taille));
         });
 
         app.MapPost("/notes", async (Note note, AppDbContext db) =>

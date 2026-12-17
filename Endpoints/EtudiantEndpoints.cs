@@ -8,8 +8,18 @@ public static class EtudiantEndpoints
 {
     public static void MapEtudiants(this WebApplication app)
     {
-        app.MapGet("/etudiants", async (AppDbContext db) =>
-            await db.Etudiants.OrderBy(e => e.Nom).ToListAsync());
+        // Sans ?page : toute la liste (listes déroulantes). Avec ?page=1&taille=10 : une page.
+        app.MapGet("/etudiants", async (int? page, AppDbContext db, int taille = 10) =>
+        {
+            var requete = db.Etudiants.OrderBy(e => e.Nom).ThenBy(e => e.Id);
+
+            if (page is null)
+                return Results.Ok(await requete.ToListAsync());
+            if (Pagination.Erreur(page.Value, taille) is string erreur)
+                return Results.BadRequest(erreur);
+
+            return Results.Ok(await Pagination.PaginerAsync(requete, page.Value, taille));
+        });
 
         app.MapGet("/etudiants/{id}", async (int id, AppDbContext db) =>
         {

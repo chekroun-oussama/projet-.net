@@ -8,8 +8,18 @@ public static class MatiereEndpoints
 {
     public static void MapMatieres(this WebApplication app)
     {
-        app.MapGet("/matieres", async (AppDbContext db) =>
-            await db.Matieres.OrderBy(m => m.Nom).ToListAsync());
+        // Sans ?page : toute la liste (listes déroulantes). Avec ?page=1&taille=10 : une page.
+        app.MapGet("/matieres", async (int? page, AppDbContext db, int taille = 10) =>
+        {
+            var requete = db.Matieres.OrderBy(m => m.Nom);
+
+            if (page is null)
+                return Results.Ok(await requete.ToListAsync());
+            if (Pagination.Erreur(page.Value, taille) is string erreur)
+                return Results.BadRequest(erreur);
+
+            return Results.Ok(await Pagination.PaginerAsync(requete, page.Value, taille));
+        });
 
         app.MapPost("/matieres", async (Matiere matiere, AppDbContext db) =>
         {
