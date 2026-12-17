@@ -20,16 +20,22 @@ public static class CalculMoyennes
     // Moyenne de chaque matière à partir des notes d'un étudiant
     public static List<MoyenneMatiere> ParMatiere(List<Note> notes, List<Matiere> matieres)
     {
-        return notes
-            .GroupBy(n => n.MatiereId)
-            .Select(groupe =>
-            {
-                var matiere = matieres.First(m => m.Id == groupe.Key);
-                double[] valeurs = groupe.Select(n => n.Valeur).ToArray();
-                return new MoyenneMatiere(matiere.Id, matiere.Nom, matiere.Coefficient, valeurs.Average());
-            })
-            .OrderBy(m => m.Matiere)
-            .ToList();
+        var resultat = new List<MoyenneMatiere>();
+
+        // one group of notes for each subject
+        foreach (var groupe in notes.GroupBy(n => n.MatiereId))
+        {
+            // find the subject of this group
+            var matiere = matieres.First(m => m.Id == groupe.Key);
+
+            // average of the notes in this group
+            double moyenne = groupe.Average(n => n.Valeur);
+
+            resultat.Add(new MoyenneMatiere(matiere.Id, matiere.Nom, matiere.Coefficient, moyenne));
+        }
+
+        // sort by subject name
+        return resultat.OrderBy(m => m.Matiere).ToList();
     }
 
     // Moyenne générale pondérée par les coefficients

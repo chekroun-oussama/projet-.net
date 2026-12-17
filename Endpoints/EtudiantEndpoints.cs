@@ -12,9 +12,14 @@ public static class EtudiantEndpoints
             await db.Etudiants.OrderBy(e => e.Nom).ToListAsync());
 
         app.MapGet("/etudiants/{id}", async (int id, AppDbContext db) =>
-            await db.Etudiants.FindAsync(id) is Etudiant etudiant
-                ? Results.Ok(etudiant)
-                : Results.NotFound());
+        {
+            var etudiant = await db.Etudiants.FindAsync(id);
+
+            if (etudiant != null)
+                return Results.Ok(etudiant);
+
+            return Results.NotFound();
+        });
 
         app.MapPost("/etudiants", async (Etudiant etudiant, AppDbContext db) =>
         {
