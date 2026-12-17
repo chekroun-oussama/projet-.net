@@ -63,17 +63,26 @@ export default function Notes() {
   return (
     <>
       <form onSubmit={ajouter}>
-        <select value={etudiantId} onChange={(e) => choisirEtudiant(e.target.value)} required>
-          <option value="">Choisir un étudiant</option>
-          {etudiants.map((e) => <option key={e.id} value={e.id}>{e.nom} {e.prenom}</option>)}
-        </select>
-        <select value={matiereId} onChange={(e) => setMatiereId(e.target.value)} required>
-          <option value="">Choisir une matière</option>
-          {matieres.map((m) => <option key={m.id} value={m.id}>{m.nom}</option>)}
-        </select>
-        <input type="number" min="0" max="20" step="0.25" placeholder="Note / 20"
-          value={valeur} onChange={(e) => setValeur(e.target.value)} required />
-        <button>Ajouter</button>
+        <label className="champ">
+          Étudiant
+          <select value={etudiantId} onChange={(e) => choisirEtudiant(e.target.value)} required>
+            <option value="" disabled>Choisir un étudiant</option>
+            {etudiants.map((e) => <option key={e.id} value={e.id}>{e.nom} {e.prenom}</option>)}
+          </select>
+        </label>
+        <label className="champ">
+          Matière
+          <select value={matiereId} onChange={(e) => setMatiereId(e.target.value)} required>
+            <option value="" disabled>Choisir une matière</option>
+            {matieres.map((m) => <option key={m.id} value={m.id}>{m.nom}</option>)}
+          </select>
+        </label>
+        <label className="champ">
+          Note / 20
+          <input type="number" min="0" max="20" step="0.25" placeholder="ex. 14,5" style={{ width: 110 }}
+            value={valeur} onChange={(e) => setValeur(e.target.value)} required />
+        </label>
+        <button className="principal">Ajouter</button>
       </form>
       {erreur && <p className="erreur">{erreur}</p>}
       {!etudiantId && <p>Choisissez un étudiant pour voir ses notes.</p>}

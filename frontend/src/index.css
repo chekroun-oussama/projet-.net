@@ -3,7 +3,18 @@ main { max-width: 800px; margin: 0 auto; padding: 24px 16px; }
 nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 section { background: white; border-radius: 8px; padding: 16px; overflow-x: auto; }
 form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-input, select, button { font: inherit; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; }
+input, select, button { font: inherit; height: 38px; box-sizing: border-box; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; }
+input:focus, select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+select {
+  appearance: none; min-width: 200px; padding-right: 34px; background: white no-repeat right 12px center / 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2364748b' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  cursor: pointer;
+}
+select:invalid { color: #94a3b8; }
+option { color: #1f2937; }
+.champ { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: #475569; }
+form:has(.champ) { align-items: flex-end; }
+button.principal { background: #2563eb; border-color: #2563eb; color: white; padding: 6px 18px; }
 button { background: white; cursor: pointer; }
 button.actif { background: #2563eb; border-color: #2563eb; color: white; }
 table { width: 100%; border-collapse: collapse; }
