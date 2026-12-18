@@ -38,7 +38,6 @@ public static class NoteEndpoints
             return Results.Created($"/notes/{note.Id}", note);
         });
 
-        // On modifie seulement la valeur et la date d'une note
         app.MapPut("/notes/{id}", async (int id, Note donnees, AppDbContext db) =>
         {
             var note = await db.Notes.FindAsync(id);

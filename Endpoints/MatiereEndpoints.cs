@@ -8,7 +8,6 @@ public static class MatiereEndpoints
 {
     public static void MapMatieres(this WebApplication app)
     {
-        // Sans ?page : toute la liste (listes déroulantes). Avec ?page=1&taille=10 : une page.
         app.MapGet("/matieres", async (int? page, AppDbContext db, int taille = 10) =>
         {
             var requete = db.Matieres.OrderBy(m => m.Nom);

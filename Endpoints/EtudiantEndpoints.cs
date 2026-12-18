@@ -8,7 +8,6 @@ public static class EtudiantEndpoints
 {
     public static void MapEtudiants(this WebApplication app)
     {
-        // Sans ?page : toute la liste (listes déroulantes). Avec ?page=1&taille=10 : une page.
         app.MapGet("/etudiants", async (int? page, AppDbContext db, int taille = 10) =>
         {
             var requete = db.Etudiants.OrderBy(e => e.Nom).ThenBy(e => e.Id);

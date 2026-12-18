@@ -14,7 +14,6 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         modelBuilder.Entity<Etudiant>().HasIndex(e => e.Matricule).IsUnique();
         modelBuilder.Entity<Matiere>().HasIndex(m => m.Nom).IsUnique();
 
-        // Supprimer un étudiant ou une matière supprime aussi ses notes
         modelBuilder.Entity<Note>().HasOne<Etudiant>().WithMany().HasForeignKey(n => n.EtudiantId);
         modelBuilder.Entity<Note>().HasOne<Matiere>().WithMany().HasForeignKey(n => n.MatiereId);
     }

@@ -2,7 +2,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HelloApi.Endpoints;
 
-// Une page de résultats : les éléments de la page et de quoi afficher la navigation
 public record PageResultat<T>(List<T> Elements, int Total, int Page, int Taille, int NombrePages);
 
 public static class Pagination
